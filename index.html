@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi | Web Developer & Data Enthusiast</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tailwind CSS -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#14b8a6', // Teal 500
+                        primaryDark: '#0d9488', // Teal 600
+                        darkBg: '#0f172a', // Slate 900
+                        darkCard: '#1e293b', // Slate 800
+                        secondaryText: '#64748b', // Slate 500
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(20px, -30px) scale(1.05)' },
+                            '66%': { transform: 'translate(-15px, 15px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-white text-slate-800 dark:bg-darkBg dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-teal-500 selection:text-white">
+
+    <!-- ==================== 1. NAVBAR STICKY ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo Nama -->
+                <div class="flex-shrink-0">
+                    <a href="#home" id="nav-logo" class="text-xl md:text-2xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400 hover:opacity-90 transition">
+                        erviantobagus<span class="text-slate-800 dark:text-white">.dev</span>
+                    </a>
+                </div>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#home" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400 transition">Beranda</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400 transition">Tentang Saya</a>
+                    <a href="#portfolio" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400 transition">Portfolio</a>
+                    <a href="#education" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400 transition">Pendidikan</a>
+                    <a href="#experience" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400 transition">Pengalaman</a>
+                    <a href="#blog" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400 transition">Blog</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400 transition">Kontak</a>
+                </nav>
+
+                <!-- Tombol Dark Mode & Hamburger Menu -->
+                <div class="flex items-center space-x-3">
+                    <!-- Toggle Dark Mode -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <i id="theme-icon" class="fas fa-moon text-base"></i>
+                    </button>
+
+                    <!-- Hamburger Button Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition focus:outline-none">
+                        <i id="hamburger-icon" class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-darkCard border-b border-slate-200 dark:border-slate-700 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600">Beranda</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600">Tentang Saya</a>
+            <a href="#portfolio" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600">Portfolio</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600">Pendidikan</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600">Pengalaman</a>
+            <a href="#blog" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600">Blog</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600">Kontak</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (#home) ==================== -->
+    <section id="home" class="pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+                
+                <!-- Kolom Kiri: Teks & CTA -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left">
+                    <p class="text-base md:text-lg font-semibold text-teal-600 dark:text-teal-400 mb-2">
+                        Halo Semua 👋, Saya
+                    </p>
+                    <h1 id="hero-name" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
+                        Ervianto Bagus W.
+                    </h1>
+                    <h2 id="hero-role" class="text-lg sm:text-xl md:text-2xl font-medium text-slate-600 dark:text-slate-300 mb-6">
+                        Fullstack Web Developer & <span class="text-slate-900 dark:text-white font-semibold">Data Automation Specialist</span>
+                    </h2>
+                    <p id="hero-desc" class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                        Membantu bisnis dan organisasi membangun aplikasi web modern, sistem informasi terintegrasi, serta otomasi alur kerja berbasis data untuk efisiensi maksimal.
+                    </p>
+                    
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-teal-500 hover:bg-teal-600 text-white font-semibold shadow-lg shadow-teal-500/30 hover:shadow-teal-500/50 transition-all duration-300 text-center">
+                            Hubungi Saya
+                        </a>
+                        <a href="#portfolio" class="w-full sm:w-auto px-8 py-3.5 rounded-full border-2 border-slate-300 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-400 text-slate-700 dark:text-slate-200 hover:text-teal-600 dark:hover:text-teal-400 font-semibold transition-all duration-300 text-center">
+                            Lihat Proyek
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Avatar Profil & Dekorasi Blob Organik -->
+                <div class="w-full lg:w-1/2 flex justify-center relative">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+                        <!-- SVG Blob Organik Latar Belakang -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 w-full h-full text-teal-500/20 dark:text-teal-400/20 animate-blob scale-110">
+                            <path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,72.9,41.8C64.4,54.4,53,65,39.8,72.3C26.6,79.6,11.6,83.6,-3.1,88.9C-17.8,94.2,-32.2,100.8,-44.6,96.1C-57,91.4,-67.4,75.4,-75.6,59.7C-83.8,44,-89.8,28.6,-91.4,12.7C-93,-3.2,-90.2,-19.6,-82.2,-33.4C-74.2,-47.2,-61,-58.4,-46.8,-65.6C-32.6,-72.8,-17.3,-76,-1.2,-73.9C14.9,-71.8,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+                        </svg>
+                        
+                        <!-- Lingkaran Aksen Kedua -->
+                        <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-teal-500 to-cyan-400 opacity-90 shadow-2xl"></div>
+                        <!-- Foto / Avatar Profil -->
+                        <img id="hero-avatar"
+                            src="assets/img/profil.png"
+                            alt="Foto Profil Ervianto Bagus W"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/14b8a6/ffffff?text=Foto+Profil';"
+                            class="relative z-10 w-60 h-60 sm:w-76 sm:h-76 object-cover object-[50%_15%] rounded-full border-4 border-white dark:border-slate-800 shadow-xl">
+                        <!-- Floating Badge Pengalaman -->
+                        <div class="absolute -bottom-2 right-2 sm:right-6 z-20 bg-white dark:bg-darkCard px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-teal-100 dark:bg-teal-900/50 flex items-center justify-center text-teal-600 dark:text-teal-400">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Pengalaman</p>
+                                <p class="text-sm font-bold text-slate-800 dark:text-white">3+ Tahun Aktif</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. TENTANG SAYA (#about) ==================== -->
+    <section id="about" class="py-20 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Tentang Saya</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Mengenal Lebih Dekat</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Kolom Kiri: Narasi Profil -->
+                <div class="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white">
+                        Berfokus pada Pengembangan Web, Sistem Informasi, dan Otomasi Data
+                    </h3>
+                    <p id="about-p1">
+                        Saya adalah seorang pengembang perangkat lunak dan praktisi sistem informasi yang memiliki ketertarikan tinggi pada efisiensi teknologi. Dengan latar belakang rekayasa perangkat lunak dan analisis data, saya terbiasa mengubah kebutuhan bisnis yang kompleks menjadi solusi digital yang intuitif dan terukur.
+                    </p>
+                    <p id="about-p2">
+                        Dalam perjalanan profesional, saya telah berkontribusi membangun berbagai aplikasi berbasis web, dashboard analitik eksekutif, hingga skrip otomasi yang memangkas waktu kerja administratif hingga 70%. Saya selalu antusias mempelajari teknologi terbaru dan menjaga standar kode yang bersih.
+                    </p>
+                </div>
+
+                <!-- Kolom Kanan: Mari Terkoneksi, Tech Stack & Sosmed -->
+                <div class="bg-white dark:bg-darkCard p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/70 dark:border-slate-700/70">
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white mb-3">
+                        Mari Terkoneksi
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                        Terbuka untuk diskusi proyek freelance, kolaborasi pengembangan sistem, maupun peluang kerja penuh waktu. Jangan ragu untuk terhubung melalui platform di bawah ini!
+                    </p>
+
+                    <!-- Tech Stack Badges -->
+                    <div class="mb-7">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Spesialisasi & Tech Stack</p>
+                        <div id="tech-stack-container" class="flex flex-wrap gap-2">
+                            <!-- Diisi otomatis via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Ikon Tautan Sosial Media -->
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Media Sosial & Kontak Langsung</p>
+                        <div id="social-links-about" class="flex items-center gap-3">
+                            <!-- Diisi otomatis via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PORTFOLIO / PROJECT (#portfolio) ==================== -->
+    <section id="portfolio" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Portfolio</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Proyek Terbaru</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Kumpulan proyek sistem informasi, otomasi alur data, dan pengembangan web yang pernah saya rancang dan bangun.
+                </p>
+            </div>
+
+            <!-- Tombol Filter Kategori Interaktif -->
+            <div id="portfolio-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-teal-500 text-white shadow-md shadow-teal-500/20 transition">
+                    Semua
+                </button>
+                <button data-filter="Sistem Informasi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-700 transition">
+                    Sistem Informasi
+                </button>
+                <button data-filter="Otomasi & Data" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-700 transition">
+                    Otomasi & Data
+                </button>
+                <button data-filter="Web Development" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-700 transition">
+                    Web Development
+                </button>
+            </div>
+
+            <!-- Grid Kartu Proyek -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PENDIDIKAN & SERTIFIKASI (#education) ==================== -->
+    <section id="education" class="py-20 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Kualifikasi</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Pendidikan & Sertifikasi</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Latar belakang pendidikan formal, program pelatihan intensif (bootcamp), serta sertifikasi keahlian profesional.
+                </p>
+            </div>
+
+            <!-- Grid Kartu Pendidikan -->
+            <div id="education-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. PENGALAMAN KERJA & ORGANISASI (#experience) ==================== -->
+    <section id="experience" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Karir & Kontribusi</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Pengalaman Kerja & Organisasi</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Rekam jejak profesional dalam membangun solusi digital di berbagai perusahaan, instansi, dan organisasi.
+                </p>
+            </div>
+
+            <!-- Timeline Pengalaman -->
+            <div id="experience-timeline" class="relative border-l-2 border-teal-500/40 dark:border-teal-500/30 ml-4 md:ml-6 space-y-10">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. BLOG / TULISAN (#blog) ==================== -->
+    <section id="blog" class="py-20 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Blog & Catatan</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Tulisan Terkini</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Berbagi wawasan seputar arsitektur web, tips otomasi pekerjaan, dan studi kasus rekayasa perangkat lunak.
+                </p>
+            </div>
+
+            <!-- Grid Kartu Artikel -->
+            <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. KONTAK (#contact) ==================== -->
+    <section id="contact" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Kontak</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Hubungi Saya</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Punya ide proyek menarik atau pertanyaan seputar layanan pengembangan? Kirimkan pesan Anda melalui formulir di bawah ini.
+                </p>
+            </div>
+
+            <!-- Form Kontak -->
+            <div class="bg-white dark:bg-darkCard p-6 sm:p-10 rounded-3xl shadow-lg border border-slate-200/70 dark:border-slate-700/70">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-semibold text-teal-600 dark:text-teal-400 mb-2">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" required placeholder="Masukkan nama Anda"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-white focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-teal-600 dark:text-teal-400 mb-2">Alamat Email</label>
+                            <input type="email" id="email" name="email" required placeholder="nama@email.com"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-white focus:outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-semibold text-teal-600 dark:text-teal-400 mb-2">Pesan</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tuliskan detail kebutuhan atau pesan Anda di sini..."
+                            class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-white focus:outline-none transition resize-none"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full py-4 px-6 rounded-full bg-teal-500 hover:bg-teal-600 text-white font-bold text-base shadow-lg shadow-teal-500/30 hover:shadow-teal-500/50 transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>Kirim Pesan</span>
+                            <i class="fas fa-paper-plane text-sm"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Notifikasi Konfirmasi (Pengganti alert) -->
+                <div id="contact-notification" class="hidden mt-6 p-4 rounded-2xl bg-teal-50 dark:bg-teal-900/40 border border-teal-200 dark:border-teal-700 text-teal-800 dark:text-teal-200 flex items-start gap-3 animate-fade-in">
+                    <i class="fas fa-check-circle text-teal-500 text-xl mt-0.5"></i>
+                    <div>
+                        <h4 class="font-bold text-sm">Pesan Berhasil Terkirim!</h4>
+                        <p class="text-xs sm:text-sm mt-0.5 opacity-90">Terima kasih telah menghubungi saya. Saya akan segera membalas pesan Anda melalui email.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Kolom 1: Informasi & Domisili -->
+                <div>
+                    <h2 id="footer-name" class="text-2xl font-extrabold text-white mb-4">Ervianto Bagus W.</h2>
+                    <h3 class="text-base font-semibold text-teal-400 mb-2">Hubungi Saya</h3>
+                    <p id="footer-email" class="text-sm text-slate-400 mb-1">ervbagus22@gmail.com</p>
+                    <p id="footer-address" class="text-sm text-slate-400">Mojokerto, Jawa Timur, Indonesia</p>
+                </div>
+
+                <!-- Kolom 2: Kategori Tulisan -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-4">Kategori Tulisan</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#blog" class="hover:text-teal-400 transition">Web Development</a></li>
+                        <li><a href="#blog" class="hover:text-teal-400 transition">Otomasi & Data</a></li>
+                        <li><a href="#blog" class="hover:text-teal-400 transition">Sistem Informasi</a></li>
+                        <li><a href="#blog" class="hover:text-teal-400 transition">Tips & Produktivitas IT</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Tautan Navigasi -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-4">Tautan Navigasi</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#home" class="hover:text-teal-400 transition">Beranda</a></li>
+                        <li><a href="#about" class="hover:text-teal-400 transition">Tentang Saya</a></li>
+                        <li><a href="#portfolio" class="hover:text-teal-400 transition">Portfolio</a></li>
+                        <li><a href="#education" class="hover:text-teal-400 transition">Pendidikan</a></li>
+                        <li><a href="#experience" class="hover:text-teal-400 transition">Pengalaman</a></li>
+                        <li><a href="#contact" class="hover:text-teal-400 transition">Kontak</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Baris Bawah: Sosmed, Copyright & Back-to-Top -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div id="social-links-footer" class="flex items-center gap-3">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-400 text-center">
+                    Dibuat dengan <span class="text-rose-500">❤</span> oleh <span id="copyright-name" class="font-semibold text-teal-400">Ervianto Bagus W.</span> menggunakan Tailwind CSS.
+                </p>
+
+                <!-- Tombol Back to Top -->
+                <a href="#home" aria-label="Kembali ke atas" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-teal-500 text-slate-300 hover:text-white flex items-center justify-center transition shadow-md">
+                    <i class="fas fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL POPUP (PORTFOLIO & BLOG) ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm transition-opacity">
+        <div class="bg-white dark:bg-darkCard w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col animate-fade-in">
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-700">
+                <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">
+                    Kategori
+                </span>
+                <button id="close-modal-btn" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-slate-600 dark:text-slate-300 hover:text-rose-600 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body Modal (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-5">
+                <img id="modal-image" src="" alt="Preview" class="w-full h-56 sm:h-64 object-cover rounded-2xl border border-slate-200 dark:border-slate-700">
+                <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white">Judul Item</h3>
+                <div id="modal-meta" class="text-sm text-slate-500 dark:text-slate-400 flex flex-wrap gap-4"></div>
+                <div id="modal-content" class="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 text-sm sm:text-base"></div>
+                <div id="modal-extra" class="pt-2"></div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 flex justify-end gap-3">
+                <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold transition items-center gap-2">
+                    <span>Kunjungi Tautan</span>
+                    <i class="fas fa-external-link-alt text-xs"></i>
+                </a>
+                <button id="close-modal-footer-btn" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-sm font-semibold transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT & KONFIGURASI DATA ==================== -->
+    <script>
+        /**
+         * ============================================================================
+         * PUSAT KONFIGURASI DATA PORTOFOLIO
+         * Ubah data di bawah ini untuk menyesuaikan seluruh isi website dengan profil Anda.
+         * ============================================================================
+         */
+        const PORTFOLIO_CONFIG = {
+            // 1. Informasi Profil Utama
+            profile: {
+                logoText: "erviantobagus",
+                logoSuffix: ".dev",
+                fullName: "Ervianto Bagus W.",
+                role: "Fullstack Web Developer & Data Automation Specialist",
+                heroDescription: "Membantu bisnis dan organisasi membangun aplikasi web modern, sistem informasi terintegrasi, serta otomasi alur kerja berbasis data untuk efisiensi maksimal.",
+                avatarUrl: "assets/img/profil.png",
+                aboutParagraph1: "Saya adalah seorang pengembang perangkat lunak dan praktisi sistem informasi yang memiliki ketertarikan tinggi pada efisiensi teknologi. Dengan latar belakang rekayasa perangkat lunak dan analisis data, saya terbiasa mengubah kebutuhan bisnis yang kompleks menjadi solusi digital yang intuitif dan terukur.",
+                aboutParagraph2: "Dalam perjalanan profesional, saya telah berkontribusi membangun berbagai aplikasi berbasis web, dashboard analitik eksekutif, hingga skrip otomasi yang memangkas waktu kerja administratif hingga 70%. Saya selalu antusias mempelajari teknologi terbaru dan menjaga standar kode yang bersih.",
+                email: "ervbagus22@gmail.com",
+                location: "Mojokerto, Jawa Timur, Indonesia",
+                socials: [
+                    { name: "LinkedIn", icon: "fab fa-linkedin-in", url: "https://linkedin.com" },
+                    { name: "GitHub", icon: "fab fa-github", url: "https://github.com" },
+                    { name: "Instagram", icon: "fab fa-instagram", url: "https://instagram.com" },
+                    { name: "Email", icon: "fas fa-envelope", url: "mailto:ervbagus22@gmail.com" }
+                ],
+                techStack: [
+                    "HTML5 & CSS3", "Tailwind CSS", "JavaScript (ES6+)", "PHP / Laravel",
+                    "Python", "SQL / MySQL", "Google Apps Script", "REST API", "Git & GitHub", "Looker Studio"
+                ]
+            },
+
+            // 2. Data Proyek Portfolio
+            projects: [
+                {
+                    id: 1,
+                    title: "Sistem Informasi Manajemen Aset & Inventaris",
+                    category: "Sistem Informasi",
+                    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Aplikasi web terpusat untuk pelacakan aset perusahaan, jadwal pemeliharaan, dan pelaporan audit secara real-time.",
+                    role: "Fullstack Developer",
+                    year: "2025",
+                    tech: ["Laravel", "MySQL", "Tailwind CSS", "Chart.js"],
+                    features: [
+                        "Pemindaian QR Code otomatis untuk setiap unit aset",
+                        "Notifikasi otomatis jadwal kalibrasi dan perawatan aset",
+                        "Ekspor laporan inventaris ke format PDF & Excel sekali klik",
+                        "Manajemen hak akses bertingkat (Admin, Auditor, Staff)"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 2,
+                    title: "Pipeline Otomasi Rekapitulasi Data & Laporan Harian",
+                    category: "Otomasi & Data",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Sistem otomasi berbasis Python dan Google Apps Script yang mengintegrasikan data operasional ke dashboard eksekutif.",
+                    role: "Data Automation Engineer",
+                    year: "2025",
+                    tech: ["Python", "Google Apps Script", "BigQuery", "Looker Studio"],
+                    features: [
+                        "Sinkronisasi data otomatis setiap jam tanpa intervensi manual",
+                        "Pembersihan dan validasi anomali data secara terprogram",
+                        "Pengiriman ringkasan performa harian otomatis via Email & Telegram Bot",
+                        "Menghemat hingga 15 jam kerja administratif per minggu"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 3,
+                    title: "Portal Layanan Publik & Pengaduan Terpadu",
+                    category: "Web Development",
+                    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Platform web responsif untuk mempermudah masyarakat mengajukan permohonan layanan dan memantau status tiket secara transparan.",
+                    role: "Frontend & UI/UX Developer",
+                    year: "2024",
+                    tech: ["JavaScript", "Tailwind CSS", "REST API", "Alpine.js"],
+                    features: [
+                        "Pelacakan status tiket layanan secara real-time dengan nomor registrasi",
+                        "Antarmuka ramah perangkat mobile dengan skor aksesibilitas tinggi",
+                        "Integrasi notifikasi status via WhatsApp Gateway",
+                        "Dashboard statistik kepuasan pengguna"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 4,
+                    title: "Dashboard Analitik Penjualan & Prediksi Stok",
+                    category: "Otomasi & Data",
+                    image: "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Visualisasi interaktif performa penjualan multi-cabang dilengkapi rekomendasi pemesanan ulang stok berbasis tren historis.",
+                    role: "Data Analyst & Developer",
+                    year: "2024",
+                    tech: ["Python", "Pandas", "Streamlit", "PostgreSQL"],
+                    features: [
+                        "Perbandingan performa omzet antar cabang secara interaktif",
+                        "Peringatan dini (early warning) untuk produk mendekati stok minimum",
+                        "Analisis tren musiman untuk perencanaan pengadaan barang"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 5,
+                    title: "Sistem Informasi Akademik & Presensi Digital",
+                    category: "Sistem Informasi",
+                    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Platform pengelolaan jadwal kuliah, penilaian, dan presensi berbasis geolokasi untuk institusi pendidikan.",
+                    role: "Backend Developer",
+                    year: "2023",
+                    tech: ["PHP", "Laravel", "MySQL", "Bootstrap"],
+                    features: [
+                        "Validasi presensi berbasis koordinat GPS dan token dinamis",
+                        "Perhitungan otomatis nilai akhir dan transkrip akademik",
+                        "Portal terpisah untuk Dosen, Mahasiswa, dan Bagian Akademik"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 6,
+                    title: "Company Profile & Katalog Produk Interaktif",
+                    category: "Web Development",
+                    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Website profil perusahaan modern dengan optimasi SEO tinggi, loading super cepat, dan katalog produk dinamis.",
+                    role: "Web Developer",
+                    year: "2023",
+                    tech: ["HTML5", "Tailwind CSS", "JavaScript", "SEO"],
+                    features: [
+                        "Skor Google Lighthouse 98+ untuk performa dan SEO",
+                        "Pencarian dan filter katalog produk instan tanpa reload halaman",
+                        "Formulir permintaan penawaran harga terintegrasi langsung ke WhatsApp"
+                    ],
+                    demoUrl: "https://github.com"
+                }
+            ],
+
+            // 3. Data Pendidikan & Sertifikasi
+            education: [
+                {
+                    institution: "Universitas Negeri Surabaya",
+                    program: "S1 Sistem Informasi",
+                    period: "2020 - 2024",
+                    description: "Fokus pada rekayasa perangkat lunak, manajemen basis data, dan tata kelola teknologi informasi. Lulus dengan predikat Cumlaude.",
+                    icon: "fas fa-graduation-cap"
+                },
+                {
+                    institution: "Bangkit Academy (Google, GoTo, Traveloka)",
+                    program: "Cloud Computing & Backend Cohort",
+                    period: "2023",
+                    description: "Program intensif pengembangan aplikasi berbasis cloud, arsitektur microservices, dan penerapan Google Cloud Platform.",
+                    icon: "fas fa-cloud"
+                },
+                {
+                    institution: "Dicoding Indonesia",
+                    program: "Sertifikasi Fullstack Web & Data Science",
+                    period: "2022 - 2024",
+                    description: "Menyelesaikan jalur pembelajaran pengembang web front-end, back-end dengan Node.js/Laravel, serta analisis data dengan Python.",
+                    icon: "fas fa-certificate"
+                }
+            ],
+
+            // 4. Data Pengalaman Kerja & Organisasi
+            experience: [
+                {
+                    role: "Information System & Automation Specialist",
+                    company: "PT Solusi Digital Nusantara",
+                    type: "Full-time",
+                    period: "2024 - Sekarang",
+                    description: "Merancang dan mengembangkan sistem informasi internal berbasis web serta membangun skrip otomasi pelaporan data lintas divisi yang meningkatkan efisiensi operasional perusahaan."
+                },
+                {
+                    role: "Fullstack Web Developer",
+                    company: "Freelance & Konsultan IT Independen",
+                    type: "Freelance",
+                    period: "2022 - Sekarang",
+                    description: "Menangani lebih dari 15 proyek pengembangan website profil perusahaan, aplikasi kasir/inventaris UMKM, hingga integrasi dashboard analitik untuk berbagai klien."
+                },
+                {
+                    role: "Web Developer Intern",
+                    company: "Dinas Komunikasi dan Informatika",
+                    type: "Magang",
+                    period: "2023",
+                    description: "Berkontribusi dalam pemeliharaan portal layanan publik, optimasi antarmuka responsif, dan penyusunan dokumentasi teknis sistem informasi."
+                },
+                {
+                    role: "Kepala Divisi Riset & Teknologi",
+                    company: "Himpunan Mahasiswa Sistem Informasi",
+                    type: "Organisasi",
+                    period: "2021 - 2022",
+                    description: "Memimpin tim pengembangan website resmi organisasi serta menyelenggarakan workshop pemrograman web dan pengolahan data bagi mahasiswa."
+                }
+            ],
+
+            // 5. Data Blog / Tulisan
+            blogs: [
+                {
+                    id: 1,
+                    title: "Mengotomatiskan Laporan Harian Spreadsheet dengan Python & Google Apps Script",
+                    category: "Otomasi & Data",
+                    date: "12 November 2025",
+                    readTime: "5 Menit Baca",
+                    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Pekerjaan menyalin data berulang setiap hari sering kali memakan waktu dan rawan human error. Pelajari bagaimana kombinasi Python dan Google Apps Script dapat mengotomatiskan proses tersebut.",
+                    content: `
+                        <p>Dalam operasional bisnis sehari-hari, banyak tim menghabiskan waktu berjam-jam hanya untuk mengumpulkan data dari berbagai file spreadsheet, membersihkannya, lalu menyusunnya menjadi laporan harian.</p>
+                        <h4 class="font-bold text-slate-800 dark:text-white mt-4 mb-2">Mengapa Otomasi Penting?</h4>
+                        <p>Dengan memanfaatkan Python (library Pandas) untuk pemrosesan data skala besar dan Google Apps Script untuk penjadwalan otomatis di ekosistem Google Workspace, proses yang semula memakan waktu 2 jam dapat dipangkas menjadi hanya 30 detik secara otomatis setiap pagi.</p>
+                        <h4 class="font-bold text-slate-800 dark:text-white mt-4 mb-2">Langkah Implementasi Utama</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Standarisasi format kolom sumber data agar konsisten.</li>
+                            <li>Gunakan Trigger berbasis waktu (Time-driven trigger) pada Google Apps Script.</li>
+                            <li>Kirim notifikasi log keberhasilan atau error ke Telegram/Email.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: 2,
+                    title: "Best Practice Membangun Desain Responsif & Dark Mode dengan Tailwind CSS",
+                    category: "Web Development",
+                    date: "28 Oktober 2025",
+                    readTime: "4 Menit Baca",
+                    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Fitur Dark Mode kini menjadi standar kenyamanan pengguna pada website modern. Simak tips merancang palet warna yang kontras dan nyaman di mata menggunakan pendekatan utility-first.",
+                    content: `
+                        <p>Penerapan Dark Mode bukan sekadar membalikkan warna putih menjadi hitam pekat. Penggunaan warna hitam murni (#000000) sering kali menyebabkan ketegangan mata (eye strain) saat membaca teks putih terang.</p>
+                        <h4 class="font-bold text-slate-800 dark:text-white mt-4 mb-2">Gunakan Palet Slate yang Lembut</h4>
+                        <p>Pada Tailwind CSS, kombinasi warna <code>bg-slate-900</code> untuk latar belakang utama dan <code>bg-slate-800</code> untuk permukaan kartu memberikan kedalaman visual yang elegan serta menjaga keterbacaan teks tetap optimal.</p>
+                        <p>Jangan lupa untuk menyimpan preferensi tema pengguna ke dalam <code>localStorage</code> agar pilihan tema tetap bertahan saat halaman dimuat ulang.</p>
+                    `
+                },
+                {
+                    id: 3,
+                    title: "Merancang Arsitektur Basis Data Relasional yang Skalabel untuk Sistem Informasi",
+                    category: "Sistem Informasi",
+                    date: "05 September 2025",
+                    readTime: "6 Menit Baca",
+                    image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Performa aplikasi sistem informasi sangat bergantung pada rancangan skema database sejak awal. Mari bahas prinsip normalisasi, indexing, dan relasi tabel yang efisien.",
+                    content: `
+                        <p>Banyak aplikasi web berjalan sangat cepat di bulan pertama, namun mulai melambat drastis ketika jumlah baris data mencapai ratusan ribu. Penyebab utamanya sering kali berasal dari perancangan skema basis data yang kurang matang.</p>
+                        <h4 class="font-bold text-slate-800 dark:text-white mt-4 mb-2">Kunci Optimasi Skema Database</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Terapkan Normalisasi hingga bentuk normal ketiga (3NF) untuk menghindari duplikasi data.</li>
+                            <li>Gunakan tipe data yang paling presisi (misalnya <code>DECIMAL</code> untuk nilai mata uang).</li>
+                            <li>Tambahkan <strong>Index</strong> pada kolom yang sering digunakan dalam klausa <code>WHERE</code>, <code>JOIN</code>, dan <code>ORDER BY</code>.</li>
+                        </ul>
+                    `
+                }
+            ]
+        };
+
+        /**
+         * ============================================================================
+         * INISIALISASI & RENDER KONTEN DINAMIS
+         * ============================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderProfileData();
+            renderPortfolio('all');
+            renderEducation();
+            renderExperience();
+            renderBlogs();
+            setupEventListeners();
+        });
+
+        // 1. Manajemen Tema Dark / Light Mode
+        function initTheme() {
+            const htmlEl = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                htmlEl.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                htmlEl.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        // 2. Render Data Profil, Tech Stack, dan Sosmed
+        function renderProfileData() {
+            const { profile } = PORTFOLIO_CONFIG;
+            
+            document.getElementById('nav-logo').innerHTML = `${profile.logoText}<span class="text-slate-800 dark:text-white">${profile.logoSuffix}</span>`;
+            document.getElementById('hero-name').textContent = profile.fullName;
+            document.getElementById('hero-desc').textContent = profile.heroDescription;
+            document.getElementById('hero-avatar').src = profile.avatarUrl;
+            document.getElementById('about-p1').textContent = profile.aboutParagraph1;
+            document.getElementById('about-p2').textContent = profile.aboutParagraph2;
+            document.getElementById('footer-name').textContent = profile.fullName;
+            document.getElementById('footer-email').textContent = profile.email;
+            document.getElementById('footer-address').textContent = profile.location;
+            document.getElementById('copyright-name').textContent = profile.fullName;
+
+            // Render Tech Stack Badges
+            const techContainer = document.getElementById('tech-stack-container');
+            techContainer.innerHTML = profile.techStack.map(tech => `
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800/70">
+                    ${tech}
+                </span>
+            `).join('');
+
+            // Render Ikon Sosmed (About & Footer)
+            const aboutSocials = document.getElementById('social-links-about');
+            const footerSocials = document.getElementById('social-links-footer');
+
+            aboutSocials.innerHTML = profile.socials.map(soc => `
+                <a href="${soc.url}" target="_blank" rel="noopener noreferrer" aria-label="${soc.name}"
+                   class="w-10 h-10 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-teal-500 hover:border-teal-500 hover:text-white dark:hover:bg-teal-500 dark:hover:text-white transition duration-300">
+                    <i class="${soc.icon}"></i>
+                </a>
+            `).join('');
+
+            footerSocials.innerHTML = profile.socials.map(soc => `
+                <a href="${soc.url}" target="_blank" rel="noopener noreferrer" aria-label="${soc.name}"
+                   class="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center text-slate-400 hover:bg-teal-500 hover:border-teal-500 hover:text-white transition duration-300">
+                    <i class="${soc.icon} text-sm"></i>
+                </a>
+            `).join('');
+        }
+
+        // 3. Render Kartu Portfolio + Filter
+        function renderPortfolio(filterCategory) {
+            const grid = document.getElementById('portfolio-grid');
+            const filtered = filterCategory === 'all' 
+                ? PORTFOLIO_CONFIG.projects 
+                : PORTFOLIO_CONFIG.projects.filter(item => item.category === filterCategory);
+
+            grid.innerHTML = filtered.map(project => `
+                <article class="group bg-white dark:bg-darkCard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/70 dark:border-slate-700/70 transition-all duration-300 flex flex-col animate-fade-in">
+                    <div class="relative overflow-hidden h-52 bg-slate-200 dark:bg-slate-800">
+                        <img src="${project.image}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/14b8a6?text=Preview+Proyek';"
+                             alt="${project.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-sm">
+                            ${project.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-500 transition mb-2 line-clamp-2">
+                            ${project.title}
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 flex-1">
+                            ${project.shortDesc}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${project.tech.map(t => `
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                    ${t}
+                                </span>
+                            `).join('')}
+                        </div>
+                        <button onclick="openProjectModal(${project.id})" 
+                                class="w-full py-2.5 px-4 rounded-xl bg-teal-50 dark:bg-teal-900/30 hover:bg-teal-500 text-teal-700 dark:text-teal-300 hover:text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                            <span>Lihat Detail</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 4. Render Pendidikan & Sertifikasi
+        function renderEducation() {
+            const grid = document.getElementById('education-grid');
+            grid.innerHTML = PORTFOLIO_CONFIG.education.map(edu => `
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl shadow-sm border border-slate-200/70 dark:border-slate-700/70 hover:border-teal-500/50 transition">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl">
+                            <i class="${edu.icon}"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            ${edu.period}
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">${edu.institution}</h3>
+                    <p class="text-sm font-semibold text-teal-600 dark:text-teal-400 mb-3">${edu.program}</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        ${edu.description}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // 5. Render Pengalaman Kerja & Organisasi (Timeline)
+        function renderExperience() {
+            const timeline = document.getElementById('experience-timeline');
+            timeline.innerHTML = PORTFOLIO_CONFIG.experience.map(exp => `
+                <div class="relative pl-8 md:pl-10">
+                    <!-- Titik Timeline -->
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-500 ring-4 ring-white dark:ring-darkBg"></span>
+                    
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-2xl shadow-sm border border-slate-200/70 dark:border-slate-700/70 hover:shadow-md transition">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">${exp.role}</h3>
+                            <span class="inline-block w-fit px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300">
+                                ${exp.period}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
+                            <i class="fas fa-building text-teal-500"></i>
+                            <span>${exp.company}</span>
+                            <span>•</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${exp.type}</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            ${exp.description}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 6. Render Blog / Tulisan
+        function renderBlogs() {
+            const grid = document.getElementById('blog-grid');
+            grid.innerHTML = PORTFOLIO_CONFIG.blogs.map(blog => `
+                <article class="group bg-white dark:bg-darkCard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/70 dark:border-slate-700/70 transition-all duration-300 flex flex-col">
+                    <div class="relative overflow-hidden h-48 bg-slate-200 dark:bg-slate-800">
+                        <img src="${blog.image}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/14b8a6?text=Artikel+Blog';"
+                             alt="${blog.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500 text-white">
+                            ${blog.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-3 text-xs text-slate-400 mb-2">
+                            <span><i class="far fa-calendar-alt mr-1"></i>${blog.date}</span>
+                            <span>•</span>
+                            <span><i class="far fa-clock mr-1"></i>${blog.readTime}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-500 transition mb-3 line-clamp-2">
+                            ${blog.title}
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 mb-5 flex-1">
+                            ${blog.excerpt}
+                        </p>
+                        <button onclick="openBlogModal(${blog.id})" 
+                                class="inline-flex items-center gap-2 text-sm font-bold text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 transition w-fit">
+                            <span>Baca Selengkapnya</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 7. Fungsi Modal Popup (Detail Proyek & Baca Blog)
+        const modal = document.getElementById('detail-modal');
+        const modalCategory = document.getElementById('modal-category');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMeta = document.getElementById('modal-meta');
+        const modalContent = document.getElementById('modal-content');
+        const modalExtra = document.getElementById('modal-extra');
+        const modalExternalLink = document.getElementById('modal-external-link');
+
+        function openProjectModal(projectId) {
+            const project = PORTFOLIO_CONFIG.projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            modalCategory.textContent = project.category;
+            modalImage.src = project.image;
+            modalTitle.textContent = project.title;
+            modalMeta.innerHTML = `
+                <span><i class="fas fa-user-tie text-teal-500 mr-1.5"></i>Peran: <strong>${project.role}</strong></span>
+                <span><i class="far fa-calendar text-teal-500 mr-1.5"></i>Tahun: <strong>${project.year}</strong></span>
+            `;
+            modalContent.innerHTML = `
+                <p>${project.shortDesc}</p>
+                <div class="mt-4">
+                    <h4 class="font-bold text-slate-800 dark:text-white mb-2">Fitur & Kontribusi Utama:</h4>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        ${project.features.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            modalExtra.innerHTML = `
+                <div class="flex flex-wrap gap-2">
+                    ${project.tech.map(t => `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+                </div>
+            `;
+
+            if (project.demoUrl) {
+                modalExternalLink.href = project.demoUrl;
+                modalExternalLink.classList.remove('hidden');
+                modalExternalLink.classList.add('inline-flex');
+            } else {
+                modalExternalLink.classList.add('hidden');
+            }
+
+            showModal();
+        }
+
+        function openBlogModal(blogId) {
+            const blog = PORTFOLIO_CONFIG.blogs.find(b => b.id === blogId);
+            if (!blog) return;
+
+            modalCategory.textContent = blog.category;
+            modalImage.src = blog.image;
+            modalTitle.textContent = blog.title;
+            modalMeta.innerHTML = `
+                <span><i class="far fa-calendar-alt text-teal-500 mr-1.5"></i>${blog.date}</span>
+                <span><i class="far fa-clock text-teal-500 mr-1.5"></i>${blog.readTime}</span>
+            `;
+            modalContent.innerHTML = blog.content;
+            modalExtra.innerHTML = '';
+            modalExternalLink.classList.add('hidden');
+
+            showModal();
+        }
+
+        function showModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // 8. Event Listeners (Filter, Mobile Menu, Form, Modal)
+        function setupEventListeners() {
+            // Toggle Dark Mode
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    hamburgerIcon.classList.replace('fa-times', 'fa-bars');
+                } else {
+                    hamburgerIcon.classList.replace('fa-bars', 'fa-times');
+                }
+            });
+
+            // Tutup mobile menu saat link diklik
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.replace('fa-times', 'fa-bars');
+                });
+            });
+
+            // Filter Kategori Portfolio
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset style tombol aktif
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-teal-500', 'text-white', 'shadow-md', 'shadow-teal-500/20');
+                        b.classList.add('bg-slate-100', 'dark:bg-darkCard', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    // Set aktif ke tombol yang diklik
+                    btn.classList.remove('bg-slate-100', 'dark:bg-darkCard', 'text-slate-700', 'dark:text-slate-300');
+                    btn.classList.add('bg-teal-500', 'text-white', 'shadow-md', 'shadow-teal-500/20');
+
+                    renderPortfolio(btn.getAttribute('data-filter'));
+                });
+            });
+
+            // Tutup Modal
+            document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+            document.getElementById('close-modal-footer-btn').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+            });
+
+            // Form Kontak Interaktif
+            const contactForm = document.getElementById('contact-form');
+            const notification = document.getElementById('contact-notification');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                notification.classList.remove('hidden');
+                contactForm.reset();
+
+                setTimeout(() => {
+                    notification.classList.add('hidden');
+                }, 6000);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth" data-theme="emerald">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ervianto Bagus W | IT & Digital Workflow Specialist</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Variabel Warna Multi-Tema -->
+    <style>
+        :root, [data-theme="emerald"] {
+            --accent-50: #ecfdf5;
+            --accent-100: #d1fae5;
+            --accent-200: #a7f3d0;
+            --accent-400: #34d399;
+            --accent-500: #10b981;
+            --accent-600: #059669;
+            --accent-700: #047857;
+            --accent-900: #064e3b;
+            --accent-rgb: 16, 185, 129;
+            --gradient-to: #06b6d4; /* Cyan */
+        }
+
+        [data-theme="gold"] {
+            --accent-50: #fffbeb;
+            --accent-100: #fef3c7;
+            --accent-200: #fde68a;
+            --accent-400: #fbbf24;
+            --accent-500: #d97706;
+            --accent-600: #b45309;
+            --accent-700: #92400e;
+            --accent-900: #78350f;
+            --accent-rgb: 217, 119, 6;
+            --gradient-to: #eab308; /* Yellow Gold */
+        }
+
+        [data-theme="terracotta"] {
+            --accent-50: #fff1f2;
+            --accent-100: #ffe4e6;
+            --accent-200: #fecdd3;
+            --accent-400: #fb7185;
+            --accent-500: #e11d48;
+            --accent-600: #be123c;
+            --accent-700: #9f1239;
+            --accent-900: #881337;
+            --accent-rgb: 225, 29, 72;
+            --gradient-to: #f97316; /* Warm Orange */
+        }
+
+        /* Utilitas Kustom Dinamis */
+        .bg-accent-gradient {
+            background: linear-gradient(135deg, var(--accent-500), var(--gradient-to));
+        }
+        .shadow-accent {
+            box-shadow: 0 10px 25px -5px rgba(var(--accent-rgb), 0.35);
+        }
+        .shadow-accent-hover:hover {
+            box-shadow: 0 14px 30px -5px rgba(var(--accent-rgb), 0.5);
+        }
+        .selection-accent::selection {
+            background-color: var(--accent-500);
+            color: #ffffff;
+        }
+        
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+
+    <!-- Konfigurasi Tailwind CSS -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        accent: {
+                            50: 'var(--accent-50)',
+                            100: 'var(--accent-100)',
+                            200: 'var(--accent-200)',
+                            400: 'var(--accent-400)',
+                            500: 'var(--accent-500)',
+                            600: 'var(--accent-600)',
+                            700: 'var(--accent-700)',
+                            900: 'var(--accent-900)',
+                        },
+                        darkBg: '#0b1120',
+                        darkCard: '#151e32',
+                    },
+                    animation: {
+                        'blob': 'blob 8s infinite',
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(20px, -25px) scale(1.04)' },
+                            '66%': { transform: 'translate(-15px, 15px) scale(0.96)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-white text-slate-800 dark:bg-darkBg dark:text-slate-100 transition-colors duration-300 antialiased selection-accent">
+
+    <!-- ==================== 1. NAVBAR STICKY ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/85 dark:bg-darkBg/85 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#home" id="nav-logo" class="font-heading text-xl md:text-2xl font-extrabold tracking-tight text-accent-600 dark:text-accent-400 hover:opacity-90 transition">
+                        Ervianto<span class="text-slate-900 dark:text-white">Bagus</span>
+                    </a>
+                </div>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden xl:flex items-center space-x-6">
+                    <a href="#home" class="nav-link text-sm font-medium text-slate-700 hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400 transition">Beranda</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-slate-700 hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400 transition">Tentang Saya</a>
+                    <a href="#portfolio" class="nav-link text-sm font-medium text-slate-700 hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400 transition">Portofolio</a>
+                    <a href="#education" class="nav-link text-sm font-medium text-slate-700 hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400 transition">Pendidikan</a>
+                    <a href="#experience" class="nav-link text-sm font-medium text-slate-700 hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400 transition">Pengalaman</a>
+                    <a href="#blog" class="nav-link text-sm font-medium text-slate-700 hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400 transition">Blog</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-slate-700 hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400 transition">Kontak</a>
+                </nav>
+
+                <!-- Theme Switcher, Dark Mode & Hamburger -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <!-- Pemilih Tema Warna (Desktop & Tablet) -->
+                    <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70 gap-1.5" title="Pilih Tema Warna">
+                        <button onclick="setColorTheme('emerald')" data-theme-btn="emerald" aria-label="Tema Emerald Tech" class="theme-dot w-5 h-5 rounded-full bg-emerald-500 transition-transform hover:scale-110 ring-2 ring-offset-2 ring-emerald-500 dark:ring-offset-slate-800"></button>
+                        <button onclick="setColorTheme('gold')" data-theme-btn="gold" aria-label="Tema Executive Gold" class="theme-dot w-5 h-5 rounded-full bg-amber-600 transition-transform hover:scale-110 opacity-75 hover:opacity-100"></button>
+                        <button onclick="setColorTheme('terracotta')" data-theme-btn="terracotta" aria-label="Tema Warm Terracotta" class="theme-dot w-5 h-5 rounded-full bg-rose-600 transition-transform hover:scale-110 opacity-75 hover:opacity-100"></button>
+                    </div>
+
+                    <!-- Toggle Dark / Light Mode -->
+                    <button id="theme-toggle" aria-label="Ganti Mode Gelap/Terang" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700/70 transition focus:outline-none">
+                        <i id="theme-icon" class="fas fa-moon text-sm sm:text-base"></i>
+                    </button>
+
+                    <!-- Hamburger Button Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="xl:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700/70 transition focus:outline-none">
+                        <i id="hamburger-icon" class="fas fa-bars text-base sm:text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white dark:bg-darkCard border-b border-slate-200 dark:border-slate-700 px-4 pt-2 pb-6 space-y-1 shadow-2xl">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-slate-800 hover:text-accent-600">Beranda</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-slate-800 hover:text-accent-600">Tentang Saya</a>
+            <a href="#portfolio" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-slate-800 hover:text-accent-600">Portofolio</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-slate-800 hover:text-accent-600">Pendidikan</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-slate-800 hover:text-accent-600">Pengalaman</a>
+            <a href="#blog" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-slate-800 hover:text-accent-600">Blog</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-slate-800 hover:text-accent-600">Kontak</a>
+            
+            <!-- Pemilih Tema di Mobile Menu -->
+            <div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-700 px-3 flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tema Warna:</span>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="setColorTheme('emerald')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Emerald</button>
+                    <button onclick="setColorTheme('gold')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">Gold</button>
+                    <button onclick="setColorTheme('terracotta')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">Terracotta</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Theme Switcher (Pojok Kanan Bawah untuk Akses Cepat) -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <div class="relative group">
+            <div id="floating-theme-panel" class="hidden mb-3 p-3 rounded-2xl bg-white dark:bg-darkCard shadow-2xl border border-slate-200 dark:border-slate-700 w-56 animate-fade-in">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 px-1">Ganti Gaya Tema</p>
+                <div class="space-y-1.5">
+                    <button onclick="setColorTheme('emerald')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Emerald Tech</span>
+                        <i id="check-emerald" class="fas fa-check text-emerald-500"></i>
+                    </button>
+                    <button onclick="setColorTheme('gold')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-600"></span> Executive Gold</span>
+                        <i id="check-gold" class="fas fa-check text-amber-500 hidden"></i>
+                    </button>
+                    <button onclick="setColorTheme('terracotta')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-rose-600"></span> Warm Terracotta</span>
+                        <i id="check-terracotta" class="fas fa-check text-rose-500 hidden"></i>
+                    </button>
+                </div>
+            </div>
+            <button id="floating-theme-btn" aria-label="Buka Pengaturan Tema" class="ml-auto w-12 h-12 rounded-2xl bg-accent-500 hover:bg-accent-600 text-white shadow-accent flex items-center justify-center transition-transform hover:scale-105">
+                <i class="fas fa-palette text-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. HERO SECTION (#home) ==================== -->
+    <section id="home" class="pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden relative">
+        <!-- Aksen Latar Belakang Halus -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-accent-500/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-accent-400/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+                
+                <!-- Kolom Kiri: Teks & CTA -->
+                <div class="w-full lg:w-7/12 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-50 dark:bg-accent-900/30 border border-accent-200/70 dark:border-accent-700/50 text-accent-700 dark:text-accent-400 text-xs sm:text-sm font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+                        <span>IT & Digital Workflow Specialist</span>
+                    </div>
+
+                    <p class="text-base md:text-lg font-semibold text-accent-600 dark:text-accent-400 mb-1">
+                        Halo Semua 👋, Saya
+                    </p>
+                    <h1 id="hero-name" class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
+                        Ervianto Bagus W
+                    </h1>
+                    <h2 id="hero-role" class="text-lg sm:text-xl md:text-2xl font-medium text-slate-600 dark:text-slate-300 mb-6">
+                        Full-Stack Web Developer & <span class="text-slate-900 dark:text-white font-semibold">Data Automation</span>
+                    </h2>
+                    <p id="hero-desc" class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Berfokus pada pengembangan sistem informasi berbasis web, otomasi pemrosesan dokumen & alur kerja data skala besar, serta penerapan tata kelola keamanan dan kerahasiaan informasi.
+                    </p>
+                    
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-accent-500 hover:bg-accent-600 text-white font-semibold shadow-accent shadow-accent-hover transition-all duration-300 text-center">
+                            Hubungi Saya
+                        </a>
+                        <a href="#portfolio" class="w-full sm:w-auto px-8 py-3.5 rounded-full border-2 border-slate-300 dark:border-slate-700 hover:border-accent-500 dark:hover:border-accent-400 text-slate-700 dark:text-slate-200 hover:text-accent-600 dark:hover:text-accent-400 font-semibold transition-all duration-300 text-center">
+                            Lihat Proyek
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Profil / Ilustrasi Modern & Tech Badges -->
+                <div class="w-full lg:w-5/12 flex justify-center relative">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Blob Animasi Belakang -->
+                        <div class="absolute -inset-3 bg-accent-gradient rounded-3xl opacity-20 blur-xl animate-blob"></div>
+                        
+                        <!-- Kartu Profil Utama -->
+                        <div class="relative bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-700/80 shadow-2xl">
+                            <!-- Header Window Bergaya Terminal/IDE -->
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="font-mono text-xs text-slate-400">workflow_engine.py</span>
+                            </div>
+
+                            <!-- Avatar & Identitas Singkat -->
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="relative">
+                                    <div class="w-20 h-20 rounded-2xl bg-accent-gradient p-0.5 shadow-lg">
+                                       <img id="card-avatar"
+                                        src="assets/img/profil.png"
+                                        alt="Ervianto Bagus W"
+                                        class="w-full h-full object-cover object-top rounded-[14px]">
+                                    </div>
+                                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-darkCard" title="Tersedia untuk Kolaborasi"></span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Ervianto Bagus W</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+                                        <i class="fas fa-map-marker-alt text-accent-500"></i> Mojokerto, Jawa Timur
+                                    </p>
+                                    <span class="inline-block mt-2 px-2.5 py-0.5 rounded-md font-mono text-[11px] font-medium bg-accent-50 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">
+                                        Sistem Informasi • UT
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Cuplikan Kode Otomasi -->
+                            <div class="bg-slate-900 rounded-2xl p-4 font-mono text-xs text-slate-300 mb-5 overflow-x-auto border border-slate-800">
+                                <p class="text-slate-500"># Otomasi & Tata Kelola Data</p>
+                                <p><span class="text-accent-400">def</span> <span class="text-sky-400">optimize_workflow</span>(data):</p>
+                                <p class="pl-4">secured = <span class="text-amber-300">mask_and_encrypt</span>(data)</p>
+                                <p class="pl-4"><span class="text-accent-400">return</span> <span class="text-emerald-400">"100% Akurat & Terproteksi"</span></p>
+                            </div>
+
+                            <!-- Badge Teknologi Inti -->
+                            <div>
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Core Stack & Tools</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700">PHP</span>
+                                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700">MySQL</span>
+                                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700">Python</span>
+                                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700">JavaScript</span>
+                                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-medium bg-accent-50 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300 border border-accent-200/70 dark:border-accent-700/50">Automation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. TENTANG SAYA (#about) ==================== -->
+    <section id="about" class="py-20 bg-slate-50 dark:bg-slate-900/60 border-y border-slate-200/60 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Header Section -->
+            <div class="mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">Tentang Saya</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Profil & Keahlian Teknis</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Kolom Kiri: Latar Belakang -->
+                <div class="lg:col-span-6 space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                        Menjembatani Kebutuhan Administrasi Digital dengan Rekayasa Perangkat Lunak & Otomasi
+                    </h3>
+                    <p id="about-p1"></p>
+                    <p id="about-p2"></p>
+
+                    <!-- Mari Terkoneksi -->
+                    <div class="pt-4">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Mari Terkoneksi</p>
+                        <div id="social-links-about" class="flex flex-wrap items-center gap-3">
+                            <!-- Diisi via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Spesialisasi & Tech Stack Inti -->
+                <div class="lg:col-span-6 space-y-4" id="skill-categories-container">
+                    <!-- Diisi via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PORTOFOLIO PROYEK (#portfolio) ==================== -->
+    <section id="portfolio" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">Portofolio</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Proyek & Solusi Digital</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Kumpulan sistem informasi berbasis web, skrip otomasi pemrosesan dokumen skala besar, rekonsiliasi data, serta riset akademik.
+                </p>
+            </div>
+
+            <!-- Filter Kategori Interaktif -->
+            <div id="portfolio-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+                <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-accent-500 text-white shadow-accent transition">
+                    Semua
+                </button>
+                <button data-filter="Web App" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:bg-accent-50 dark:hover:bg-slate-800 transition">
+                    Web App
+                </button>
+                <button data-filter="Otomasi & Data" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:bg-accent-50 dark:hover:bg-slate-800 transition">
+                    Otomasi & Data
+                </button>
+                <button data-filter="Lainnya" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:bg-accent-50 dark:hover:bg-slate-800 transition">
+                    Lainnya
+                </button>
+            </div>
+
+            <!-- Grid Kartu Proyek -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Diisi via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PENDIDIKAN & PENGEMBANGAN DIRI (#education) ==================== -->
+    <section id="education" class="py-20 bg-slate-50 dark:bg-slate-900/60 border-y border-slate-200/60 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">Pendidikan</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Pendidikan & Pengembangan Diri</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Landasan akademik Sistem Informasi serta pelatihan teknis intensif untuk mendukung pengembangan perangkat lunak modern.
+                </p>
+            </div>
+
+            <!-- Grid Kartu Pendidikan -->
+            <div id="education-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Diisi via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. PENGALAMAN & KONTRIBUSI (#experience) ==================== -->
+    <section id="experience" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">Pengalaman</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Pengalaman & Kontribusi</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Rekam jejak pengelolaan data operasional, koordinasi digital lintas instansi, dan pengembangan aplikasi efisiensi kerja.
+                </p>
+            </div>
+
+            <!-- Timeline Pengalaman -->
+            <div id="experience-timeline" class="relative border-l-2 border-accent-500/40 ml-4 md:ml-6 space-y-10">
+                <!-- Diisi via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. BLOG / ARTIKEL & PEMIKIRAN (#blog) ==================== -->
+    <section id="blog" class="py-20 bg-slate-50 dark:bg-slate-900/60 border-y border-slate-200/60 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">Blog & Pemikiran</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Artikel & Catatan Teknis</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Tulisan mengenai keamanan dokumen sensitif, otomasi pekerjaan kantor, pengembangan sistem PHP, dan literasi AI akademik.
+                </p>
+            </div>
+
+            <!-- Grid Kartu Artikel (4 Artikel: 2 kolom di tablet/desktop agar seimbang) -->
+            <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Diisi via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. KONTAK (#contact) ==================== -->
+    <section id="contact" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">Kontak</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1 mb-4">Mari Berdiskusi</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Tertarik berkolaborasi membangun sistem informasi, otomasi pengolahan data, atau ingin berdiskusi seputar teknologi? Kirimkan pesan Anda di bawah ini.
+                </p>
+            </div>
+
+            <!-- Form Kontak -->
+            <div class="bg-white dark:bg-darkCard p-6 sm:p-10 rounded-3xl shadow-xl border border-slate-200/70 dark:border-slate-700/70">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-semibold text-accent-600 dark:text-accent-400 mb-2">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" required placeholder="Masukkan nama Anda"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-accent-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-white focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-accent-600 dark:text-accent-400 mb-2">Alamat Email</label>
+                            <input type="email" id="email" name="email" required placeholder="nama@domain.com"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-accent-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-white focus:outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-semibold text-accent-600 dark:text-accent-400 mb-2">Topik / Subjek</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Misal: Pengembangan Sistem Web / Otomasi Laporan"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-accent-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-white focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-semibold text-accent-600 dark:text-accent-400 mb-2">Pesan</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tuliskan detail pesan atau kebutuhan Anda..."
+                            class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-accent-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-white focus:outline-none transition resize-none"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full py-4 px-6 rounded-full bg-accent-500 hover:bg-accent-600 text-white font-bold text-base shadow-accent shadow-accent-hover transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>Kirim Pesan Sekarang</span>
+                            <i class="fas fa-paper-plane text-sm"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Notifikasi Konfirmasi Sukses -->
+                <div id="contact-notification" class="hidden mt-6 p-4 rounded-2xl bg-accent-50 dark:bg-accent-900/30 border border-accent-200 dark:border-accent-700 text-slate-800 dark:text-slate-100 flex items-start gap-3 animate-fade-in">
+                    <i class="fas fa-check-circle text-accent-500 text-xl mt-0.5"></i>
+                    <div>
+                        <h4 class="font-bold text-sm">Pesan Anda Berhasil Dikirim!</h4>
+                        <p class="text-xs sm:text-sm mt-0.5 text-slate-600 dark:text-slate-300">Terima kasih telah menghubungi Ervianto Bagus W. Saya akan segera merespons pesan Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-300 pt-16 pb-10 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Kolom 1: Informasi & Domisili -->
+                <div>
+                    <h2 id="footer-name" class="font-heading text-2xl font-extrabold text-white mb-3">Ervianto Bagus W</h2>
+                    <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                        IT & Digital Workflow Specialist — Membangun solusi web dan otomasi dokumen yang efisien, akurat, dan aman.
+                    </p>
+                    <p id="footer-email" class="text-sm text-accent-400 font-mono mb-1">ervianto.bagus@email.com</p>
+                    <p id="footer-address" class="text-sm text-slate-400 flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-accent-500"></i> Mojokerto, Jawa Timur, Indonesia
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Fokus Keahlian -->
+                <div>
+                    <h3 class="font-heading text-lg font-bold text-white mb-4">Fokus & Layanan</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#portfolio" class="hover:text-accent-400 transition">Sistem Informasi Web (PHP & MySQL)</a></li>
+                        <li><a href="#portfolio" class="hover:text-accent-400 transition">Otomasi Dokumen & Data (Python & VBA)</a></li>
+                        <li><a href="#portfolio" class="hover:text-accent-400 transition">Keamanan & Masking Data Sensitif</a></li>
+                        <li><a href="#portfolio" class="hover:text-accent-400 transition">Dashboard Analitik & Rekonsiliasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Tautan Cepat -->
+                <div>
+                    <h3 class="font-heading text-lg font-bold text-white mb-4">Tautan Cepat</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#home" class="hover:text-accent-400 transition">Beranda</a></li>
+                        <li><a href="#about" class="hover:text-accent-400 transition">Tentang Saya</a></li>
+                        <li><a href="#portfolio" class="hover:text-accent-400 transition">Portofolio Proyek</a></li>
+                        <li><a href="#education" class="hover:text-accent-400 transition">Pendidikan</a></li>
+                        <li><a href="#experience" class="hover:text-accent-400 transition">Pengalaman</a></li>
+                        <li><a href="#blog" class="hover:text-accent-400 transition">Blog & Artikel</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Baris Bawah: Sosmed, Copyright & Back-to-Top -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div id="social-links-footer" class="flex items-center gap-3">
+                    <!-- Diisi via JavaScript -->
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-400 text-center">
+                    &copy; <span id="current-year">2026</span> <span id="copyright-name" class="font-semibold text-accent-400">Ervianto Bagus W</span>. Hak Cipta Dilindungi.
+                </p>
+
+                <!-- Tombol Back to Top -->
+                <a href="#home" aria-label="Kembali ke atas" class="w-10 h-10 rounded-full bg-slate-900 hover:bg-accent-500 border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center transition shadow-md">
+                    <i class="fas fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL POPUP (PORTFOLIO & BLOG) ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-opacity">
+        <div class="bg-white dark:bg-darkCard w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col animate-fade-in">
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-700">
+                <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-accent-50 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">
+                    Kategori
+                </span>
+                <button id="close-modal-btn" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-slate-600 dark:text-slate-300 hover:text-rose-600 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body Modal (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-5">
+                <img id="modal-image" src="" alt="Preview" class="w-full h-56 sm:h-64 object-cover rounded-2xl border border-slate-200 dark:border-slate-700">
+                <h3 id="modal-title" class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Judul Item</h3>
+                <div id="modal-meta" class="text-sm text-slate-500 dark:text-slate-400 flex flex-wrap gap-4"></div>
+                <div id="modal-content" class="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 text-sm sm:text-base"></div>
+                <div id="modal-extra" class="pt-2"></div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 flex justify-end gap-3">
+                <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold transition items-center gap-2">
+                    <span>Lihat Repositori / Demo</span>
+                    <i class="fas fa-external-link-alt text-xs"></i>
+                </a>
+                <button id="close-modal-footer-btn" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-sm font-semibold transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT & KONFIGURASI DATA ==================== -->
+    <script>
+        /**
+         * ============================================================================
+         * PUSAT KONFIGURASI DATA PORTOFOLIO - ERVIANTO BAGUS W
+         * Semua konten portofolio tersimpan terpusat di sini agar mudah dikustomisasi.
+         * ============================================================================
+         */
+        const PORTFOLIO_CONFIG = {
+            // 1. Informasi Profil Utama
+            profile: {
+                brandFirst: "Ervianto",
+                brandSecond: "Bagus",
+                fullName: "Ervianto Bagus W",
+                role: "IT & Digital Workflow Specialist | Full-Stack Web Developer & Data Automation",
+                heroDescription: "Berfokus pada pengembangan sistem informasi berbasis web, otomasi pemrosesan dokumen & alur kerja data skala besar, serta penerapan tata kelola keamanan dan kerahasiaan informasi.",
+                avatarUrl: "assets/img/profil.png",
+                aboutParagraph1: "Saya adalah mahasiswa Program Studi Sistem Informasi di Universitas Terbuka sekaligus praktisi teknologi informasi dan administrasi digital yang berdomisili di Mojokerto, Jawa Timur. Saya memiliki ketertarikan mendalam pada bagaimana teknologi dapat menyederhanakan proses operasional yang kompleks dan berulang.",
+                aboutParagraph2: "Berpengalaman membangun aplikasi web internal untuk pemantauan dokumen, merancang skrip otomasi pemrosesan ratusan hingga ribuan file Excel dan PDF terproteksi, serta melakukan rekonsiliasi data lintas instansi dengan tetap menjunjung tinggi standar keamanan dan privasi data sensitif.",
+                email: "ervianto.bagus@email.com",
+                location: "Mojokerto, Jawa Timur, Indonesia",
+                socials: [
+                    { name: "GitHub", icon: "fab fa-github", url: "https://github.com" },
+                    { name: "LinkedIn", icon: "fab fa-linkedin-in", url: "https://linkedin.com" },
+                    { name: "Email", icon: "fas fa-envelope", url: "mailto:ervianto.bagus@email.com" },
+                    { name: "WhatsApp / Kontak", icon: "fab fa-whatsapp", url: "#contact" }
+                ],
+                skillCategories: [
+                    {
+                        title: "Web Development",
+                        icon: "fas fa-laptop-code",
+                        skills: ["PHP", "MySQL", "AdminLTE", "Bootstrap", "Tailwind CSS", "JavaScript", "jQuery", "Chart.js"]
+                    },
+                    {
+                        title: "Data & Office Automation",
+                        icon: "fas fa-robot",
+                        skills: ["Python (openpyxl, Pillow, pypdf)", "Excel VBA Macros", "Google Apps Script", "Data Reconciliation"]
+                    },
+                    {
+                        title: "Keamanan & Tata Kelola Data",
+                        icon: "fas fa-shield-alt",
+                        skills: ["Enkripsi Dokumen", "Masking Data Sensitif", "Kontrol Akses Berbasis Peran", "Audit Trail"]
+                    }
+                ]
+            },
+
+            // 2. Data Proyek Portofolio (6 Proyek Utama)
+            projects: [
+                {
+                    id: 1,
+                    title: "SIMPEL SPJ (Sistem Informasi Monitoring & Pelengkapan SPJ)",
+                    category: "Web App",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Aplikasi web berbasis PHP, MySQL, AdminLTE, dan Chart.js untuk melacak kelengkapan berkas pertanggungjawaban, analitik status, dan timeline aktivitas secara real-time.",
+                    role: "Full-Stack Web Developer",
+                    year: "2025",
+                    tech: ["PHP", "MySQL", "AdminLTE", "Bootstrap", "Chart.js", "jQuery"],
+                    features: [
+                        "Pelacakan status kelengkapan dokumen SPJ secara terstruktur dan transparan",
+                        "Dashboard analitik interaktif menggunakan Chart.js untuk memantau progres pengajuan",
+                        "Timeline riwayat aktivitas (audit trail) untuk setiap perubahan dan verifikasi berkas",
+                        "Manajemen hak akses pengguna serta notifikasi status berkas yang belum lengkap"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 2,
+                    title: "Otomasi Distribusi Laporan Desa PBI JK",
+                    category: "Otomasi & Data",
+                    image: "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Skrip Python (openpyxl & Pillow) yang memecah dataset terpusat menjadi ratusan file Excel terproteksi password siap cetak lengkap dengan kop resmi dan disclaimer kerahasiaan.",
+                    role: "Python Automation Developer",
+                    year: "2025",
+                    tech: ["Python", "openpyxl", "Pillow", "Excel Security"],
+                    features: [
+                        "Pemecahan otomatis dataset induk menjadi ratusan file terpisah per desa/wilayah dalam hitungan detik",
+                        "Penyisipan otomatis kop surat resmi beresolusi tinggi menggunakan library Pillow",
+                        "Penambahan footer disclaimer kerahasiaan data dan pengaturan tata letak siap cetak (print-ready)",
+                        "Proteksi password unik pada setiap file Excel untuk menjamin keamanan distribusi data peserta"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 3,
+                    title: "Otomasi Pemisahan Kuitansi & Masking Data Sensitif",
+                    category: "Otomasi & Data",
+                    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Workflow Python (pypdf) untuk memisahkan dokumen PDF gabungan per halaman, mengekstrak nama otomatis sebagai nama file, serta menyensor 5 digit nomor kartu peserta.",
+                    role: "Data Privacy & Automation Engineer",
+                    year: "2025",
+                    tech: ["Python", "pypdf", "Regex", "Data Masking"],
+                    features: [
+                        "Pemisahan file PDF multi-halaman menjadi dokumen kuitansi individual secara otomatis",
+                        "Ekstraksi teks cerdas untuk penamaan file otomatis sesuai nama peserta/penerima",
+                        "Masking (penyensoran) 5 digit nomor identitas/kartu peserta demi kepatuhan privasi data",
+                        "Mengeliminasi risiko human error dan memangkas waktu pengerjaan manual hingga 90%"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 4,
+                    title: "Dashboard & Rekonsiliasi Data Operasional",
+                    category: "Otomasi & Data",
+                    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Kombinasi Makro Excel VBA dan Google Apps Script untuk validasi, pembersihan format, dan rekonsiliasi dataset operasional lintas wilayah secara cepat dan akurat.",
+                    role: "Data Workflow Specialist",
+                    year: "2024",
+                    tech: ["Excel VBA Macros", "Google Apps Script", "Data Cleaning"],
+                    features: [
+                        "Pencocokan otomatis (cross-check) ribuan baris data antar sumber laporan wilayah",
+                        "Deteksi anomali, duplikasi entri, dan standardisasi format penulisan secara instan",
+                        "Sinkronisasi laporan kolaboratif berbasis cloud menggunakan Google Apps Script",
+                        "Menghasilkan ringkasan selisih data siap tindak lanjut dalam satu klik"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 5,
+                    title: "Pengingat Absensi Otomatis Tim Kerja",
+                    category: "Lainnya",
+                    image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Sistem notifikasi terjadwal berbasis otomasi skrip untuk meningkatkan kedisiplinan presensi pagi dan koordinasi kehadiran tim kerja harian.",
+                    role: "Workflow Automation Builder",
+                    year: "2024",
+                    tech: ["Google Apps Script", "Scheduler Trigger", "Webhook API"],
+                    features: [
+                        "Penjadwalan otomatis pada hari kerja dengan pengecualian hari libur",
+                        "Pengiriman pesan pengingat tepat waktu sebelum batas jam presensi pagi",
+                        "Ringan, berjalan tanpa server berbayar (serverless), dan mudah dikelola"
+                    ],
+                    demoUrl: "https://github.com"
+                },
+                {
+                    id: 6,
+                    title: "Studi Kuantitatif Verifikasi Informasi AI",
+                    category: "Lainnya",
+                    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Riset akademik kuantitatif yang menganalisis pengaruh tingkat literasi AI dan kepercayaan (trust) terhadap perilaku verifikasi informasi akademik mahasiswa.",
+                    role: "Peneliti Utama (Mahasiswa Sistem Informasi)",
+                    year: "2025",
+                    tech: ["Riset Kuantitatif", "Analisis Statistik", "AI Literacy", "Academic Research"],
+                    features: [
+                        "Perancangan instrumen kuesioner tervalidasi untuk mengukur literasi AI dan perilaku verifikasi",
+                        "Analisis korelasi dan regresi antara tingkat kepercayaan pada Generative AI dan pengecekan fakta",
+                        "Memberikan rekomendasi strategis peningkatan literasi digital di lingkungan perguruan tinggi"
+                    ],
+                    demoUrl: "#blog"
+                }
+            ],
+
+            // 3. Data Pendidikan & Pengembangan Diri
+            education: [
+                {
+                    institution: "Universitas Terbuka",
+                    program: "S1 Sistem Informasi",
+                    period: "Sedang Menempuh",
+                    description: "Berfokus pada Sistem Informasi Manajemen, Keamanan Sistem Informasi, Basis Data, dan Rekayasa Perangkat Lunak dengan penerapan langsung di dunia kerja.",
+                    icon: "fas fa-university"
+                },
+                {
+                    institution: "Program Pengembangan Web Modern",
+                    program: "Kurikulum Front-End Web Development",
+                    period: "Sertifikasi Teknis",
+                    description: "Mempelajari secara mendalam HTML Lanjutan, CSS Grid & Layouting Modern, Web Components, manajemen paket dengan NPM, Module Bundlers, serta Asynchronous JavaScript.",
+                    icon: "fas fa-code"
+                },
+                {
+                    institution: "Pelatihan Kreatif & Teknologi AI",
+                    program: "Workshop AI Video Editing & Produksi Konten Digital",
+                    period: "Pengembangan Diri",
+                    description: "Eksplorasi pemanfaatan kecerdasan buatan (AI) dalam penyuntingan video, pembuatan aset visual, dan optimalisasi produksi konten komunikasi digital.",
+                    icon: "fas fa-film"
+                }
+            ],
+
+            // 4. Data Pengalaman & Kontribusi
+            experience: [
+                {
+                    role: "Staf Administrasi Digital & Pengelolaan Data",
+                    company: "BPJS Kesehatan KC Mojokerto",
+                    type: "Operasional & Tata Kelola Data",
+                    period: "Aktif",
+                    description: "Bertanggung jawab dalam pengelolaan distribusi data peserta PBI JK, koordinasi administrasi digital bersama rumah sakit mitra dan agen lapangan, otomasi alur kerja pelaporan, serta penerapan ketat standar keamanan dan kerahasiaan informasi."
+                },
+                {
+                    role: "Pengembang Aplikasi Web & Otomasi Internal",
+                    company: "Inisiatif Efisiensi Alur Kerja Digital",
+                    type: "Software & Automation",
+                    period: "Berkelanjutan",
+                    description: "Merancang, membangun, dan memelihara sistem tracking kelengkapan SPJ (SIMPEL SPJ), mengembangkan makro Excel VBA untuk rekonsiliasi data kabupaten, serta menciptakan utilitas Python untuk pemrosesan dokumen massal."
+                }
+            ],
+
+            // 5. Data Blog / Artikel & Pemikiran
+            blogs: [
+                {
+                    id: 1,
+                    title: "Mengamankan Data Sensitif pada Dokumen Administrasi dengan Masking dan Enkripsi",
+                    category: "Keamanan Data",
+                    date: "10 Desember 2026",
+                    readTime: "5 Menit Baca",
+                    image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Distribusi dokumen administrasi yang memuat identitas pribadi memerlukan perlindungan berlapis. Simak penerapan teknik data masking dan proteksi password otomatis.",
+                    content: `
+                        <p>Dalam pengelolaan administrasi digital, pertukaran file laporan maupun kuitansi yang memuat nomor identitas peserta sangat rentan terhadap kebocoran informasi apabila tidak dilindungi dengan standar keamanan yang memadai.</p>
+                        <h4 class="font-bold text-slate-900 dark:text-white mt-4 mb-2">1. Prinsip Data Masking (Penyensoran Parsial)</h4>
+                        <p>Tidak semua pihak membutuhkan tampilan nomor identitas secara utuh pada dokumen cetak atau PDF. Dengan menyensor sebagian digit (misalnya menyamarkan 5 digit nomor kartu peserta menggunakan skrip Python), dokumen tetap valid untuk verifikasi administratif namun aman dari penyalahgunaan identitas.</p>
+                        <h4 class="font-bold text-slate-900 dark:text-white mt-4 mb-2">2. Enkripsi & Disclaimer Kerahasiaan</h4>
+                        <p>Saat mendistribusikan file Excel ke banyak unit wilayah, setiap file sebaiknya diproteksi dengan kata sandi unik serta dilengkapi disclaimer kerahasiaan resmi pada bagian footer dokumen.</p>
+                    `
+                },
+                {
+                    id: 2,
+                    title: "Otomasi Tugas Berulang di Kantor Menggunakan Python dan Excel VBA",
+                    category: "Otomasi & Produktivitas",
+                    date: "24 November 2026",
+                    readTime: "6 Menit Baca",
+                    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Bagaimana memadukan kekuatan Python (openpyxl, pypdf) dan Excel VBA Macros untuk memangkas pekerjaan pemecahan file dan rekonsiliasi data dari hitungan jam menjadi detik.",
+                    content: `
+                        <p>Banyak staf administrasi menghabiskan waktu berjam-jam melakukan pekerjaan berulang: menyalin baris data per wilayah, mengatur margin cetak, menyimpan file satu per satu, hingga mencocokkan dua tabel besar.</p>
+                        <h4 class="font-bold text-slate-900 dark:text-white mt-4 mb-2">Kapan Menggunakan Excel VBA vs Python?</h4>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Excel VBA Macros:</strong> Sangat ideal untuk otomasi langsung di dalam lembar kerja yang digunakan sehari-hari oleh tim operasional tanpa perlu instalasi environment tambahan.</li>
+                            <li><strong>Python (openpyxl, Pillow, pypdf):</strong> Sangat unggul ketika harus memproses ratusan file sekaligus, memanipulasi PDF, menyisipkan gambar kop surat, dan menerapkan proteksi keamanan secara batch.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: 3,
+                    title: "Mengapa Verifikasi Informasi Akademik dari Generative AI Sangat Penting bagi Mahasiswa",
+                    category: "Riset & Literasi AI",
+                    date: "05 November 2026",
+                    readTime: "5 Menit Baca",
+                    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Refleksi dari studi kuantitatif mengenai hubungan antara literasi AI, tingkat kepercayaan mahasiswa, dan urgensi verifikasi silang terhadap halusinasi referensi AI.",
+                    content: `
+                        <p>Kehadiran Generative AI memberikan kemudahan luar biasa bagi mahasiswa dalam merangkum materi dan mencari ide penulisan. Namun, kemudahan ini sering kali memicu fenomena <em>over-trust</em> atau kepercayaan berlebih tanpa proses verifikasi.</p>
+                        <h4 class="font-bold text-slate-900 dark:text-white mt-4 mb-2">Risiko Halusinasi Referensi</h4>
+                        <p>Model bahasa sering kali menghasilkan kutipan atau nama jurnal yang terdengar meyakinkan namun sebenarnya fiktif. Melalui penelitian kuantitatif yang saya lakukan, ditemukan bahwa mahasiswa dengan tingkat literasi AI yang baik cenderung lebih kritis melakukan verifikasi ke database jurnal resmi sebelum mengutip informasi.</p>
+                    `
+                },
+                {
+                    id: 4,
+                    title: "Membangun Sistem Monitoring Berkas (SPJ) yang Efisien dengan PHP & AdminLTE",
+                    category: "Web Development",
+                    date: "18 Oktober 2026",
+                    readTime: "4 Menit Baca",
+                    image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Studi kasus perancangan SIMPEL SPJ untuk menggantikan pencatatan manual menjadi sistem monitoring terpusat dengan visualisasi status dan riwayat aktivitas.",
+                    content: `
+                        <p>Pelacakan berkas Surat Pertanggungjawaban (SPJ) secara manual sering menimbulkan kendala seperti berkas terselip, ketidakjelasan posisi verifikasi terakhir, dan sulitnya merekap status kelengkapan secara cepat.</p>
+                        <h4 class="font-bold text-slate-900 dark:text-white mt-4 mb-2">Arsitektur Sederhana Namun Berdampak</h4>
+                        <p>Dengan memadukan <strong>PHP</strong>, database relasional <strong>MySQL</strong>, antarmuka bersih <strong>AdminLTE</strong>, dan grafik <strong>Chart.js</strong>, aplikasi SIMPEL SPJ mampu memberikan visibilitas penuh kepada tim. Fitur <em>timeline aktivitas</em> memastikan setiap perubahan status tercatat jelas beserta waktu dan pengguna yang memprosesnya.</p>
+                    `
+                }
+            ]
+        };
+
+        /**
+         * ============================================================================
+         * INISIALISASI TEMA, RENDER KONTEN & INTERAKTIVITAS
+         * ============================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            initThemeAndColor();
+            renderProfileAndSkills();
+            renderPortfolio('all');
+            renderEducation();
+            renderExperience();
+            renderBlogs();
+            setupEventListeners();
+            initScrollReveal();
+        });
+
+        // 1. Manajemen Dark/Light Mode & Multi-Tema Warna
+        function initThemeAndColor() {
+            const htmlEl = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            // Cek Light / Dark Mode
+            const savedMode = localStorage.getItem('ebw_theme_mode');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedMode === 'dark' || (!savedMode && prefersDark)) {
+                htmlEl.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+
+            // Cek Palet Warna Tema (Default: emerald)
+            const savedColor = localStorage.getItem('ebw_color_theme') || 'emerald';
+            setColorTheme(savedColor, false);
+        }
+
+        function toggleDarkMode() {
+            const htmlEl = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                localStorage.setItem('ebw_theme_mode', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                htmlEl.classList.add('dark');
+                localStorage.setItem('ebw_theme_mode', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function setColorTheme(themeName, save = true) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            if (save) {
+                localStorage.setItem('ebw_color_theme', themeName);
+            }
+
+            // Update indikator aktif pada navbar dots
+            document.querySelectorAll('.theme-dot').forEach(dot => {
+                const btnTheme = dot.getAttribute('data-theme-btn');
+                if (btnTheme === themeName) {
+                    dot.classList.remove('opacity-75');
+                    dot.classList.add('ring-2', 'ring-offset-2', 'dark:ring-offset-slate-800', 'scale-110');
+                    if (themeName === 'emerald') dot.classList.add('ring-emerald-500');
+                    if (themeName === 'gold') dot.classList.add('ring-amber-500');
+                    if (themeName === 'terracotta') dot.classList.add('ring-rose-500');
+                } else {
+                    dot.classList.add('opacity-75');
+                    dot.classList.remove('ring-2', 'ring-offset-2', 'ring-emerald-500', 'ring-amber-500', 'ring-rose-500', 'dark:ring-offset-slate-800', 'scale-110');
+                }
+            });
+
+            // Update tanda centang pada floating panel
+            ['emerald', 'gold', 'terracotta'].forEach(t => {
+                const checkIcon = document.getElementById(`check-${t}`);
+                if (checkIcon) {
+                    checkIcon.classList.toggle('hidden', t !== themeName);
+                }
+            });
+        }
+
+        // 2. Render Profil, Keahlian & Tautan Sosial
+        function renderProfileAndSkills() {
+            const { profile } = PORTFOLIO_CONFIG;
+            
+            document.getElementById('nav-logo').innerHTML = `${profile.brandFirst}<span class="text-slate-900 dark:text-white">${profile.brandSecond}</span>`;
+            document.getElementById('hero-name').textContent = profile.fullName;
+            document.getElementById('hero-desc').textContent = profile.heroDescription;
+            document.getElementById('hero-avatar').src = profile.avatarUrl;
+            document.getElementById('about-p1').textContent = profile.aboutParagraph1;
+            document.getElementById('about-p2').textContent = profile.aboutParagraph2;
+            document.getElementById('footer-name').textContent = profile.fullName;
+            document.getElementById('footer-email').textContent = profile.email;
+            document.getElementById('footer-address').innerHTML = `<i class="fas fa-map-marker-alt text-accent-500"></i> ${profile.location}`;
+            document.getElementById('copyright-name').textContent = profile.fullName;
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Render Kategori Keahlian & Tech Stack Inti
+            const skillContainer = document.getElementById('skill-categories-container');
+            skillContainer.innerHTML = profile.skillCategories.map(cat => `
+                <div class="bg-white dark:bg-darkCard p-5 sm:p-6 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:border-accent-500/40 transition">
+                    <div class="flex items-center gap-3 mb-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-accent-50 dark:bg-accent-900/40 text-accent-600 dark:text-accent-400 flex items-center justify-center">
+                            <i class="${cat.icon}"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white">${cat.title}</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${cat.skills.map(skill => `
+                            <span class="px-3 py-1 rounded-lg font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700">
+                                ${skill}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Sosial Media (About & Footer)
+            const aboutSocials = document.getElementById('social-links-about');
+            const footerSocials = document.getElementById('social-links-footer');
+
+            aboutSocials.innerHTML = profile.socials.map(soc => `
+                <a href="${soc.url}" ${soc.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${soc.name}"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-accent-500 hover:border-accent-500 hover:text-white dark:hover:bg-accent-500 dark:hover:text-white transition duration-300">
+                    <i class="${soc.icon}"></i>
+                    <span>${soc.name}</span>
+                </a>
+            `).join('');
+
+            footerSocials.innerHTML = profile.socials.map(soc => `
+                <a href="${soc.url}" ${soc.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${soc.name}"
+                   class="w-9 h-9 rounded-full border border-slate-800 flex items-center justify-center text-slate-400 hover:bg-accent-500 hover:border-accent-500 hover:text-white transition duration-300">
+                    <i class="${soc.icon} text-sm"></i>
+                </a>
+            `).join('');
+        }
+
+        // 3. Render Kartu Portofolio + Filter
+        function renderPortfolio(filterCategory) {
+            const grid = document.getElementById('portfolio-grid');
+            const filtered = filterCategory === 'all' 
+                ? PORTFOLIO_CONFIG.projects 
+                : PORTFOLIO_CONFIG.projects.filter(item => item.category === filterCategory);
+
+            grid.innerHTML = filtered.map(project => `
+                <article class="group bg-white dark:bg-darkCard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/70 dark:border-slate-700/70 transition-all duration-300 flex flex-col animate-fade-in">
+                    <div class="relative overflow-hidden h-52 bg-slate-200 dark:bg-slate-800">
+                        <img src="${project.image}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/151e32/10b981?text=Preview+Proyek';"
+                             alt="${project.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-sm border border-white/10">
+                            ${project.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-heading text-lg font-bold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition mb-2 line-clamp-2">
+                            ${project.title}
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 flex-1 leading-relaxed">
+                            ${project.shortDesc}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${project.tech.map(t => `
+                                <span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                    ${t}
+                                </span>
+                            `).join('')}
+                        </div>
+                        <button onclick="openProjectModal(${project.id})" 
+                                class="w-full py-2.5 px-4 rounded-xl bg-accent-50 dark:bg-accent-900/30 hover:bg-accent-500 text-accent-700 dark:text-accent-300 hover:text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                            <span>Lihat Detail Proyek</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 4. Render Pendidikan & Pengembangan Diri
+        function renderEducation() {
+            const grid = document.getElementById('education-grid');
+            grid.innerHTML = PORTFOLIO_CONFIG.education.map(edu => `
+                <div class="bg-white dark:bg-darkCard p-6 sm:p-7 rounded-2xl shadow-sm border border-slate-200/70 dark:border-slate-700/70 hover:border-accent-500/50 transition flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-accent-50 dark:bg-accent-900/40 text-accent-600 dark:text-accent-400 flex items-center justify-center text-xl">
+                            <i class="${edu.icon}"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full font-mono text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            ${edu.period}
+                        </span>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-slate-900 dark:text-white mb-1">${edu.institution}</h3>
+                    <p class="text-sm font-semibold text-accent-600 dark:text-accent-400 mb-3">${edu.program}</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                        ${edu.description}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // 5. Render Pengalaman & Kontribusi
+        function renderExperience() {
+            const timeline = document.getElementById('experience-timeline');
+            timeline.innerHTML = PORTFOLIO_CONFIG.experience.map(exp => `
+                <div class="relative pl-8 md:pl-10">
+                    <!-- Titik Timeline -->
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-500 ring-4 ring-white dark:ring-darkBg"></span>
+                    
+                    <div class="bg-white dark:bg-darkCard p-6 sm:p-7 rounded-2xl shadow-sm border border-slate-200/70 dark:border-slate-700/70 hover:shadow-md transition">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                            <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${exp.role}</h3>
+                            <span class="inline-block w-fit px-3 py-1 rounded-full font-mono text-xs font-semibold bg-accent-50 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">
+                                ${exp.period}
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
+                            <i class="fas fa-building text-accent-500"></i>
+                            <span class="text-slate-700 dark:text-slate-200 font-semibold">${exp.company}</span>
+                            <span>•</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${exp.type}</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            ${exp.description}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 6. Render Blog / Artikel & Pemikiran
+        function renderBlogs() {
+            const grid = document.getElementById('blog-grid');
+            grid.innerHTML = PORTFOLIO_CONFIG.blogs.map(blog => `
+                <article class="group bg-white dark:bg-darkCard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/70 dark:border-slate-700/70 transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="relative overflow-hidden sm:w-2/5 h-52 sm:h-auto bg-slate-200 dark:bg-slate-800 flex-shrink-0">
+                        <img src="${blog.image}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/151e32/10b981?text=Artikel';"
+                             alt="${blog.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-accent-500 text-white shadow">
+                            ${blog.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 text-xs text-slate-400 mb-2">
+                                <span><i class="far fa-calendar-alt mr-1"></i>${blog.date}</span>
+                                <span>•</span>
+                                <span><i class="far fa-clock mr-1"></i>${blog.readTime}</span>
+                            </div>
+                            <h3 class="font-heading text-lg font-bold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition mb-2.5 line-clamp-2">
+                                ${blog.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 leading-relaxed">
+                                ${blog.excerpt}
+                            </p>
+                        </div>
+                        <button onclick="openBlogModal(${blog.id})" 
+                                class="inline-flex items-center gap-2 text-sm font-bold text-accent-600 dark:text-accent-400 hover:opacity-80 transition w-fit">
+                            <span>Baca Selengkapnya</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 7. Modal Popup Detail Proyek & Blog
+        const modal = document.getElementById('detail-modal');
+        const modalCategory = document.getElementById('modal-category');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMeta = document.getElementById('modal-meta');
+        const modalContent = document.getElementById('modal-content');
+        const modalExtra = document.getElementById('modal-extra');
+        const modalExternalLink = document.getElementById('modal-external-link');
+
+        function openProjectModal(projectId) {
+            const project = PORTFOLIO_CONFIG.projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            modalCategory.textContent = project.category;
+            modalImage.src = project.image;
+            modalTitle.textContent = project.title;
+            modalMeta.innerHTML = `
+                <span><i class="fas fa-user-tie text-accent-500 mr-1.5"></i>Peran: <strong>${project.role}</strong></span>
+                <span><i class="far fa-calendar text-accent-500 mr-1.5"></i>Tahun: <strong>${project.year}</strong></span>
+            `;
+            modalContent.innerHTML = `
+                <p>${project.shortDesc}</p>
+                <div class="mt-4">
+                    <h4 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Fitur & Implementasi Utama:</h4>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        ${project.features.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            modalExtra.innerHTML = `
+                <div class="flex flex-wrap gap-2">
+                    ${project.tech.map(t => `<span class="px-3 py-1 rounded-lg font-mono text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+                </div>
+            `;
+
+            if (project.demoUrl && project.demoUrl.startsWith('http')) {
+                modalExternalLink.href = project.demoUrl;
+                modalExternalLink.classList.remove('hidden');
+                modalExternalLink.classList.add('inline-flex');
+            } else {
+                modalExternalLink.classList.add('hidden');
+            }
+
+            showModal();
+        }
+
+        function openBlogModal(blogId) {
+            const blog = PORTFOLIO_CONFIG.blogs.find(b => b.id === blogId);
+            if (!blog) return;
+
+            modalCategory.textContent = blog.category;
+            modalImage.src = blog.image;
+            modalTitle.textContent = blog.title;
+            modalMeta.innerHTML = `
+                <span><i class="far fa-calendar-alt text-accent-500 mr-1.5"></i>${blog.date}</span>
+                <span><i class="far fa-clock text-accent-500 mr-1.5"></i>${blog.readTime}</span>
+                <span><i class="fas fa-pen-nib text-accent-500 mr-1.5"></i>Oleh Ervianto Bagus W</span>
+            `;
+            modalContent.innerHTML = blog.content;
+            modalExtra.innerHTML = '';
+            modalExternalLink.classList.add('hidden');
+
+            showModal();
+        }
+
+        function showModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // 8. Event Listeners & Scroll Reveal
+        function setupEventListeners() {
+            // Toggle Dark Mode
+            document.getElementById('theme-toggle').addEventListener('click', toggleDarkMode);
+
+            // Floating Theme Switcher Toggle
+            const floatingBtn = document.getElementById('floating-theme-btn');
+            const floatingPanel = document.getElementById('floating-theme-panel');
+            floatingBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                floatingPanel.classList.toggle('hidden');
+            });
+            document.addEventListener('click', (e) => {
+                if (!floatingPanel.contains(e.target) && e.target !== floatingBtn) {
+                    floatingPanel.classList.add('hidden');
+                }
+            });
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    hamburgerIcon.classList.replace('fa-times', 'fa-bars');
+                } else {
+                    hamburgerIcon.classList.replace('fa-bars', 'fa-times');
+                }
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.replace('fa-times', 'fa-bars');
+                });
+            });
+
+            // Filter Kategori Portofolio
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-accent-500', 'text-white', 'shadow-accent');
+                        b.classList.add('bg-slate-100', 'dark:bg-darkCard', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    btn.classList.remove('bg-slate-100', 'dark:bg-darkCard', 'text-slate-700', 'dark:text-slate-300');
+                    btn.classList.add('bg-accent-500', 'text-white', 'shadow-accent');
+
+                    renderPortfolio(btn.getAttribute('data-filter'));
+                });
+            });
+
+            // Modal Close
+            document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+            document.getElementById('close-modal-footer-btn').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+            });
+
+            // Form Kontak Submit
+            const contactForm = document.getElementById('contact-form');
+            const notification = document.getElementById('contact-notification');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                notification.classList.remove('hidden');
+                contactForm.reset();
+
+                setTimeout(() => {
+                    notification.classList.add('hidden');
+                }, 6000);
+            });
+        }
+
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
